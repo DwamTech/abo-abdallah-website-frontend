@@ -10,38 +10,22 @@ export default function HeroSection() {
       <div className={styles.pattern} aria-hidden="true" />
       <div className={styles.container}>
         <div className={styles.content}>
-          {/* <div className={styles.introHeader}>
-            <span className={styles.introSeal} aria-hidden="true">۞</span>
-            <div className={styles.introCopy}>
-              <div className={styles.eyebrow}>العلم ميراث النبوة</div>
-              <p className={styles.preTitle}>الموقع الرسمي لفضيلة الأستاذ الدكتور</p>
-            </div>
-          </div> */}
-          <h1 className={styles.srOnly}>أبو عبد الله يحيى بن عبد الله البكري الشهري</h1>
-          <div className={styles.nameArtwork} aria-hidden="true">
-            {/* <span className={styles.nameOrnament}>
-              <i />
-              <b>۞</b>
-              <i />
-            </span> */}
+          <h1 className={styles.heroBrand}>
             <Image
-              className={styles.calligraphy}
-              src="/media/images/الشهري.png"
-              alt=""
-              width={1600}
-              height={533}
+              className={styles.heroLogo}
+              src="/media/images/elmaktaba_elbakrya.png"
+              alt="المكتبة البكرية"
+              width={834}
+              height={299}
+              sizes="(max-width: 620px) 90vw, (max-width: 1000px) 65vw, 570px"
               priority
             />
-             <span className={styles.englishName} lang="en" dir="ltr">
-              Yahya Abdullah Al-Bakry Al-Shehry
-            </span>
-          </div>
+          </h1>
           <div className={styles.profileSummary}>
             <span className={styles.summaryMark} aria-hidden="true" />
             <div>
-              <p className={styles.subtitle}>أستاذ الحديث وعلومه بجامعة الملك خالد في أبها</p>
               <p className={styles.intro}>
-              منصة علمية تجمع أهم مصادر المعرفة، والإنتاج العلمي والأكاديمي، والجهود في خدمة السنة النبوية. 
+              منصة علمية تجمع أهم مصادر المعرفة، والإنتاج العلمي والأكاديمي، والجهود في خدمة السنة النبوية.
               </p>
             </div>
           </div>
@@ -98,17 +82,6 @@ export default function HeroSection() {
               <small>منهج علمي</small>
               <strong>الرواية والدراية</strong>
             </div>
-          </div>
-
-          <div className={styles.visualBrand}>
-            <Image
-              className={styles.subCalligraphy}
-              src="/media/images/elmaktaba_elbakrya.png"
-              alt="المكتبة البكرية"
-              width={834}
-              height={299}
-            />
-            <span>خزانة العلم والمعرفة</span>
           </div>
 
           <span className={`${styles.particle} ${styles.particleOne}`} />

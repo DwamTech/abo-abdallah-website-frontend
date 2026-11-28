@@ -820,3 +820,28 @@
     transform: scale(0.78);
   }
 }
+
+.heroBrand {
+  width: min(100%, 570px);
+  margin: 0 0 20px;
+}
+
+.heroLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 3px rgba(255, 237, 194, 0.65));
+}
+
+@media (max-width: 1000px) {
+  .heroBrand {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .heroBrand {
+    width: min(100%, 390px);
+    margin-bottom: 4px;
+  }
+}
