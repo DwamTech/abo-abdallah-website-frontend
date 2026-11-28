@@ -9,6 +9,7 @@ import {
   getPublicSubjectIndex,
 } from "@/lib/librarySubjectIndexesApi";
 import type { LibraryIndexType } from "@/lib/librarySubjectIndexesContract";
+import { indexNumberCandidates } from "@/lib/libraryIndexNumber";
 import { cache } from "react";
 
 type PageProps = {
@@ -20,24 +21,8 @@ export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 export const revalidate = 0;
 
-const loadSubjectIndex = cache(async (pathValue: string, type: LibraryIndexType, exactNumber?: string) => {
-  // Some Next.js render paths pass a raw parameter while others pass decoded text.
-  // New links include the exact value separately so literal percent sequences stay intact.
-  if (exactNumber && (exactNumber === pathValue || encodeURIComponent(exactNumber) === pathValue)) {
-    return getPublicSubjectIndex(exactNumber, type);
-  }
-
-  let decoded = pathValue;
-  try {
-    decoded = decodeURIComponent(pathValue);
-  } catch {
-    // A decoded index number can contain a standalone percent sign.
-  }
-
-  const candidates = [...new Set([pathValue, decoded])]
-    .map((number) => number.trim())
-    .filter((number) => number.length > 0 && [...number].length <= 64);
-  for (const number of candidates) {
+const loadSubjectIndex = cache(async (pathValue: string, type: LibraryIndexType, exactNumber: string | string[] | undefined) => {
+  for (const number of indexNumberCandidates(pathValue, exactNumber)) {
     try {
       return await getPublicSubjectIndex(number, type);
     } catch (error) {
@@ -47,11 +32,6 @@ const loadSubjectIndex = cache(async (pathValue: string, type: LibraryIndexType,
 
   throw new ApiError("الفهرس المطلوب غير موجود.", 404);
 });
-
-function exactIndexNumber(value: string | string[] | undefined) {
-  if (typeof value !== "string") return undefined;
-  return value.trim() !== "" && [...value].length <= 64 ? value : undefined;
-}
 
 function parseType(value: string | string[] | undefined): LibraryIndexType | null {
   if (value === undefined) return "subject_index";
@@ -66,7 +46,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   if (!type) return {};
 
   try {
-    const entry = await loadSubjectIndex(indexNumber, type, exactIndexNumber(query.number));
+    const entry = await loadSubjectIndex(indexNumber, type, query.number);
     const indexLabel = type === "alpha_index" ? "الفهرس الألف بائي" : "الفهرس الموضوعي";
     return {
       title: `الفهرس رقم ${entry.number}`,
@@ -85,7 +65,7 @@ export default async function SubjectIndexPage({ params, searchParams }: PagePro
   if (!type) notFound();
 
   try {
-    const entry = await loadSubjectIndex(indexNumber, type, exactIndexNumber(query.number));
+    const entry = await loadSubjectIndex(indexNumber, type, query.number);
     return (
       <>
         <Header />
