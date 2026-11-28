@@ -1,0 +1,48 @@
+.page {
+  width: min(1100px, calc(100% - 32px));
+  min-height: 50vh;
+  margin: 50px auto 70px;
+  color: #513729;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  margin-block: 0.4em;
+}
+
+.filters, .pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block: 20px;
+}
+
+.filters :is(select, button), .pager a {
+  padding: 8px 14px;
+  border: 1px solid #be9f77;
+  border-radius: 8px;
+  background: #fffaf1;
+  color: inherit;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.grid a, .content {
+  padding: clamp(15px, 3vw, 32px);
+  border: 1px solid #d8c1a1;
+  border-radius: 14px;
+  background: #fffaf1;
+}
+
+.content {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.content a {
+  text-decoration: underline;
+}

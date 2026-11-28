@@ -43,7 +43,6 @@ const libraryNavigation = [
   },
 ];
 
-const visibleNavigation = navigation;
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
@@ -51,6 +50,21 @@ function isActivePath(pathname: string, href: string) {
 
 export default function Header() {
   const pathname = usePathname();
+  const [discussionsAvailable, setDiscussionsAvailable] = useState(false);
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch("/api/hadith-discussions/availability", { signal: abort.signal, cache: "no-store" })
+      .then(response => response.json())
+      .then(data => setDiscussionsAvailable(data.available === true))
+      .catch(() => {});
+    return () => abort.abort();
+  }, [pathname]);
+  const visibleNavigation = discussionsAvailable
+    ? navigation.flatMap(item => item.href === "/fatwas"
+      ? [item, { href: "/hadith-discussions", label: "المذاكرات الحديثية" }]
+      : [item])
+    : navigation;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
