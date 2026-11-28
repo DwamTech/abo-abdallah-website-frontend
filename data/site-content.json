@@ -281,6 +281,7 @@
     }
   ],
   "footerKnowledgeLinks": [
+    { "label": "معرض الصور", "href": "/gallery" },
     { "label": "مجالس السماع", "href": "/listening" },
     { "label": "المكتبة البكرية", "href": "/library" },
     { "label": "المقالات", "href": "/articles" },
