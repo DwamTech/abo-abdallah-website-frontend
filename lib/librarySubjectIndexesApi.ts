@@ -56,9 +56,18 @@ export async function getPublicSubjectIndex(
   number: string,
   type: LibraryIndexType = "subject_index",
 ): Promise<PublicSubjectIndexDetail> {
-  const response = await fetchPublicSubjectIndexes(
-    `/library-subject-indexes/${encodeURIComponent(number)}?type=${encodeURIComponent(type)}`,
-    publicSubjectIndexDetailResponseSchema,
-  );
-  return response.data;
+  const query = new URLSearchParams({ number, type });
+  try {
+    return (await fetchPublicSubjectIndexes(
+      `/library-subject-index-lookup?${query}`,
+      publicSubjectIndexDetailResponseSchema,
+    )).data;
+  } catch (error) {
+    if (!(error instanceof ApiError && error.status === 404)) throw error;
+    // Compatibility during a rolling update and on pre-lookup backends.
+    return (await fetchPublicSubjectIndexes(
+      `/library-subject-indexes/${encodeURIComponent(number)}?type=${encodeURIComponent(type)}`,
+      publicSubjectIndexDetailResponseSchema,
+    )).data;
+  }
 }

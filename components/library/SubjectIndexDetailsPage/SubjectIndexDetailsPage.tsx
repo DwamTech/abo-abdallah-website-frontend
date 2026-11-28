@@ -124,6 +124,13 @@ export default function SubjectIndexDetailsPage({
                 <span className={styles.pdfAction}>فتح الملف ↗</span>
               </a>
             )}
+            {entry.wordUrl && (
+              <a className={styles.pdfCard} href={entry.wordUrl} aria-label={`تنزيل ملف Word للفهرس رقم ${toArabicDigits(entry.number)}`}>
+                <span className={styles.pdfIcon}><FileText size={25} /></span>
+                <span className={styles.pdfText}><strong>تنزيل الفهرس بصيغة Word</strong><small>ملف DOCX</small></span>
+                <span className={styles.pdfAction}>فتح الملف ↗</span>
+              </a>
+            )}
             <div className={styles.stats} aria-label="إحصاءات الفهرس">
               <Stat icon={<BookOpen size={20} />} value={entry.titleCount} label="عنوانًا" />
               <Stat icon={<Boxes size={20} />} value={entry.volumeCount} label="مجلدًا" />

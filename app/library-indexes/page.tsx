@@ -33,12 +33,12 @@ export default async function LibraryIndexesPage() {
   try {
     subjectIndexes = await getPublicSubjectIndexes("subject_index");
   } catch {
-    subjectIndexesError = "Unable to load subject indexes.";
+    subjectIndexesError = "تعذّر تحميل الفهارس الموضوعية حاليًا.";
   }
   try {
     alphaIndexes = await getPublicSubjectIndexes("alpha_index");
   } catch {
-    alphaIndexesError = "Unable to load alphabetical indexes.";
+    alphaIndexesError = "تعذّر تحميل الفهارس الألف بائية حاليًا.";
   }
   return (
     <>

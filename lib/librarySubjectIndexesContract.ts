@@ -37,6 +37,7 @@ export const publicSubjectIndexDetailSchema =
     volumeCount: z.coerce.number().int().nonnegative(),
     coverCount: z.coerce.number().int().nonnegative(),
     pdfUrl: z.string().url().nullable(),
+    wordUrl: z.string().url().nullable().optional(),
     books: z.array(publicSubjectIndexBookSchema),
   });
 
