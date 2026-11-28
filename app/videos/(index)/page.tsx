@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
@@ -10,6 +11,9 @@ export default function VideosPage() {
       <Header />
       <main>
         <VideoIndexContent />
+        <nav aria-label="السلاسل المرئية" style={{ width: "min(1100px, calc(100% - 32px))", margin: "24px auto" }}>
+          <Link href="/videos/series">تصفّح السلاسل المرئية</Link>
+        </nav>
         <SectionDivider variant="manuscript" />
       </main>
       <Footer />

@@ -8,7 +8,7 @@
 
 .heroImage {
   object-fit: cover;
-  object-position: center 48%;
+  object-position: 75% 21%;
   filter: saturate(0.76) contrast(1.03);
 }
 

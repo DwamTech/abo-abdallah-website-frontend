@@ -1170,3 +1170,12 @@
     margin-inline: 10px;
   }
 }
+
+.sessionVideo {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  margin-top: 16px;
+  background: #211610;
+  border-radius: 12px;
+}

@@ -218,6 +218,7 @@ export const listeningSessionSchema = z
     description: nullableText,
     audio_source_type: nullableText,
     audio_url: nullableText,
+    video_url: nullableText,
     audio_download_allowed: apiBoolean.optional().default(false),
     published_at: nullableText,
     views_count: viewCount,

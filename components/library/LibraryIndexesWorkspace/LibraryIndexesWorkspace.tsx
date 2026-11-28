@@ -555,13 +555,17 @@ export default function LibraryIndexesWorkspace({
             <span className={styles.alphabetGhost} aria-hidden="true">أ ب</span>
             <span className={styles.kicker}><ListOrdered size={15} /> من الألف إلى الياء</span>
             <h2>الفهرس الألف بائي</h2>
-            <p>مدخل هجائي هادئ يقرّب عناوين المكتبة وأسماءها، وسيُستكمل بمحتواه التفصيلي في المرحلة التالية.</p>
-            <span className={styles.nextStage}>قيد الإعداد للمرحلة القادمة</span>
+            <p>مدخل هجائي يقرّب عناوين المكتبة وأسماءها.</p>
+            <span className={styles.nextStage}>
+              {alphaIndexesError ? "تعذّر تحميل الفهارس حاليًا" : alphaIndexes.length
+                ? toArabicDigits(alphaIndexes.length) + " تصنيفًا متاحًا"
+                : "لا توجد فهارس ألف بائية متاحة حاليًا"}
+            </span>
           </div>
         </div>
         <TableLauncher
           count={alphaIndexes.length}
-          description="استعرض العناوين مرتبة هجائيًا وابحث داخل الفهرس فور إضافة بياناته."
+          description={alphaIndexes.length ? "استعرض العناوين مرتبة هجائيًا وابحث داخل الفهرس." : "افتح الجدول للتحقق من حالة الإتاحة."}
           onClick={() => setActiveTable("alphabetical")}
           title="فتح الفهرس الألف بائي"
         />
@@ -748,7 +752,7 @@ export default function LibraryIndexesWorkspace({
                             <td data-label="الرقم العام"><span className={styles.numberBadge}>{toArabicDigits(entry.number)}</span></td>
                             <td data-label="رمز التصنيف"><code>{entry.code}</code></td>
                             <td data-label="الموضوع">
-                              <Link className={styles.subjectLink} href={`/library-indexes/${encodeURIComponent(entry.number)}?type=subject_index`}>
+                              <Link className={styles.subjectLink} href={`/library-indexes/${encodeURIComponent(entry.number)}?${new URLSearchParams({ type: "subject_index", number: entry.number })}`}>
                                 <strong>{entry.subject}</strong>
                                 <span>فتح الفهرس <ArrowUpLeft size={15} /></span>
                               </Link>
@@ -791,7 +795,7 @@ export default function LibraryIndexesWorkspace({
                           <tr className={styles.subjectRow} key={entry.number}>
                             <td><span className={styles.numberBadge}>{toArabicDigits(entry.number)}</span></td>
                             <td><code>{entry.code}</code></td>
-                            <td><Link className={styles.subjectLink} href={`/library-indexes/${encodeURIComponent(entry.number)}?type=alpha_index`}><strong>{entry.subject}</strong><span>فتح الفهرس <ArrowUpLeft size={15} /></span></Link></td>
+                            <td><Link className={styles.subjectLink} href={`/library-indexes/${encodeURIComponent(entry.number)}?${new URLSearchParams({ type: "alpha_index", number: entry.number })}`}><strong>{entry.subject}</strong><span>فتح الفهرس <ArrowUpLeft size={15} /></span></Link></td>
                           </tr>
                         ))}
                       </tbody>

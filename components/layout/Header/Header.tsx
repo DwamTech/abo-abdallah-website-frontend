@@ -43,7 +43,6 @@ const libraryNavigation = [
   },
 ];
 
-const visibleNavigation = navigation;
 
 function isActivePath(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
@@ -51,6 +50,21 @@ function isActivePath(pathname: string, href: string) {
 
 export default function Header() {
   const pathname = usePathname();
+  const [scientificAvailability, setScientificAvailability] = useState({ discussions: false, ijazat: false });
+  useEffect(() => {
+    const abort = new AbortController();
+    fetch("/api/hadith-discussions/availability", { signal: abort.signal, cache: "no-store" })
+      .then(response => response.json())
+      .then(data => setScientificAvailability({ discussions: data.available === true, ijazat: data.ijazat === true }))
+      .catch(() => {});
+    return () => abort.abort();
+  }, [pathname]);
+  const visibleNavigation = scientificAvailability.discussions
+    ? navigation.flatMap(item => item.href === "/fatwas"
+      ? [item, { href: "/hadith-discussions", label: "المذاكرات الحديثية" }]
+      : [item])
+    : navigation;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -158,6 +172,18 @@ export default function Header() {
                     })}
                   </div>
                 </div>
+              ) : item.href === '/listening' && scientificAvailability.ijazat ? (
+                <div className={`${styles.navDropdown} ${isActivePath(pathname, '/ijazat') || isActivePath(pathname, item.href) ? styles.navDropdownActive : ''}`} key={item.href}>
+                  <a className={styles.navDropdownTrigger} href={item.href}>
+                    {item.label}
+                    <ChevronDown size={14} strokeWidth={1.8} />
+                  </a>
+                  <div className={styles.navDropdownPanel}>
+                    <a href="/ijazat" className={isActivePath(pathname, '/ijazat') ? styles.dropdownActiveLink : undefined}>
+                      <i><BookMarked size={18} /></i><span><strong>الإجازات</strong></span><ArrowUpLeft size={15} />
+                    </a>
+                  </div>
+                </div>
               ) : (
                 <a
                   key={item.href}
@@ -249,6 +275,16 @@ export default function Header() {
                         </a>
                       );
                     })}
+                  </div>
+                </div>
+              ) : item.href === '/listening' && scientificAvailability.ijazat ? (
+                <div className={styles.mobileLibraryGroup} key={item.href}>
+                  <a className={styles.mobileLibraryTitle} href={item.href} onClick={() => setMenuOpen(false)}>
+                    <span className={styles.navNumber}>{toArabicDigits(String(index + 1).padStart(2, '0'))}</span>
+                    <strong>{item.label}</strong><ArrowUpLeft size={17} />
+                  </a>
+                  <div className={styles.mobileLibraryLinks}>
+                    <a href="/ijazat" onClick={() => setMenuOpen(false)}><BookMarked size={16} /><span>الإجازات</span><ArrowUpLeft size={15} /></a>
                   </div>
                 </div>
               ) : (

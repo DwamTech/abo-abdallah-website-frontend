@@ -9,6 +9,7 @@ import {
   getPublicSubjectIndex,
 } from "@/lib/librarySubjectIndexesApi";
 import type { LibraryIndexType } from "@/lib/librarySubjectIndexesContract";
+import { indexNumberCandidates } from "@/lib/libraryIndexNumber";
 import { cache } from "react";
 
 type PageProps = {
@@ -20,19 +21,17 @@ export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 export const revalidate = 0;
 
-const loadSubjectIndex = cache((number: string, type: LibraryIndexType) =>
-  getPublicSubjectIndex(number, type),
-);
+const loadSubjectIndex = cache(async (pathValue: string, type: LibraryIndexType, exactNumber: string | string[] | undefined) => {
+  for (const number of indexNumberCandidates(pathValue, exactNumber)) {
+    try {
+      return await getPublicSubjectIndex(number, type);
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) throw error;
+    }
+  }
 
-function parseIndexNumber(value: string) {
-  // Next can leave encoded path separators in a dynamic parameter. The API
-  // client encodes the canonical index number when constructing its URL.
-  const number = value.replace(/%2f|%20/gi, (separator) =>
-    separator.toLowerCase() === "%2f" ? "/" : " ",
-  ).trim();
-
-  return number.length > 0 && number.length <= 64 ? number : null;
-}
+  throw new ApiError("الفهرس المطلوب غير موجود.", 404);
+});
 
 function parseType(value: string | string[] | undefined): LibraryIndexType | null {
   if (value === undefined) return "subject_index";
@@ -41,13 +40,13 @@ function parseType(value: string | string[] | undefined): LibraryIndexType | nul
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { indexNumber } = await params;
-  const number = parseIndexNumber(indexNumber);
-  const type = parseType((await searchParams).type);
+  const query = await searchParams;
+  const type = parseType(query.type);
 
-  if (!number || !type) return {};
+  if (!type) return {};
 
   try {
-    const entry = await loadSubjectIndex(number, type);
+    const entry = await loadSubjectIndex(indexNumber, type, query.number);
     const indexLabel = type === "alpha_index" ? "الفهرس الألف بائي" : "الفهرس الموضوعي";
     return {
       title: `الفهرس رقم ${entry.number}`,
@@ -60,13 +59,13 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
 export default async function SubjectIndexPage({ params, searchParams }: PageProps) {
   const { indexNumber } = await params;
-  const number = parseIndexNumber(indexNumber);
-  const type = parseType((await searchParams).type);
+  const query = await searchParams;
+  const type = parseType(query.type);
 
-  if (!number || !type) notFound();
+  if (!type) notFound();
 
   try {
-    const entry = await loadSubjectIndex(number, type);
+    const entry = await loadSubjectIndex(indexNumber, type, query.number);
     return (
       <>
         <Header />
