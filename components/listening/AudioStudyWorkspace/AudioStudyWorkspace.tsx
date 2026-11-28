@@ -71,6 +71,7 @@ export default function AudioStudyWorkspace({
     ? resolvedAudioUrl
     : null;
   const hasAudio = Boolean(audioUrl);
+  const videoUrl = resolveMediaUrl(session.video_url);
   const durationLabel =
     session.duration_label ||
     (session.duration_minutes
@@ -363,7 +364,7 @@ export default function AudioStudyWorkspace({
                   </span>
                 </div>
 
-                {(!hasAudio || audioError) && (
+                {((!hasAudio && !videoUrl) || audioError) && (
                   <div className={styles.fileNotice}>
                     <span>
                       <Check size={14} />
@@ -381,6 +382,16 @@ export default function AudioStudyWorkspace({
                   </div>
                 )}
 
+                {videoUrl && (
+                  <video
+                    className={styles.sessionVideo}
+                    src={videoUrl}
+                    aria-label="فيديو مجلس السماع"
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                )}
                 <audio
                   ref={audioRef}
                   src={audioUrl || undefined}
