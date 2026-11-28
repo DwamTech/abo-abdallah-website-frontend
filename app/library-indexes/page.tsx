@@ -47,8 +47,8 @@ export default async function LibraryIndexesPage() {
         <section className={styles.hero}>
           <Image
             className={styles.heroImage}
-            src="/media/images/liberrary/kku-19.jpg"
-            alt="أرفف المكتبة البكرية"
+            src="/media/images/library-indexes-hero.jpeg"
+            alt="فضيلة الشيخ في المكتبة البكرية"
             fill
             priority
             sizes="100vw"
