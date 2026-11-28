@@ -46,3 +46,11 @@
 .content a {
   text-decoration: underline;
 }
+.video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  margin-block: 20px;
+  border-radius: 14px;
+  background: #211a15;
+}
